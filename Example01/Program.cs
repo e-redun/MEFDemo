@@ -17,7 +17,7 @@ namespace Example01
         //This is step 3
         //Here we are defining our "port", where we will insert 
         //a "plug" of type string (which is implied)
-        [Import]
+        [Import(AllowDefault = true)]
         string message;
 
         //This is the completed in the setup stage
@@ -33,7 +33,8 @@ namespace Example01
         void Run()
         {
             Compose();
-            Console.WriteLine(message);
+            //Console.WriteLine(message);
+            Console.WriteLine("конец проги");
             Console.ReadKey();
         }
 
@@ -58,7 +59,7 @@ namespace Example01
     {
         //This is the string property that we are
         //exporting (making it a "plug")
-        [Export()]
+       // [Export()]
         public string MyMessage
         {
             get { return "This is my example message."; }
